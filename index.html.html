@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>happy 19th birthday sayangg ❤️</title>
+
+<style>
+html,body{
+margin:0;
+padding:0;
+font-family:'Georgia',serif;
+background:#5a0f2e;
+color:#fff;
+overflow-x:hidden;
+height:100%;
+}
+
+.page{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+text-align:center;
+animation:fade .6s;
+position:absolute;
+top:0;
+left:0;
+width:100%;
+}
+
+.card{
+background:#7a1f3a;
+padding:25px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,.4);
+max-width:500px;
+width:90%;
+}
+
+button{
+margin:8px;
+padding:10px 16px;
+border:none;
+border-radius:12px;
+background:#fff;
+color:#7a1f3a;
+font-weight:bold;
+cursor:pointer;
+font-size:14px;
+min-width:60px;
+}
+
+.pin button{
+border-radius:50%;
+height:55px;
+width:55px;
+}
+
+.hidden{display:none !important}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1}
+}
+
+.pin{
+display:grid;
+grid-template-columns:repeat(3,60px);
+gap:10px;
+justify-content:center;
+margin-top:15px;
+}
+
+.display{letter-spacing:8px;font-size:20px;margin-top:10px}
+
+.envelope{width:200px;height:120px;background:#fff;position:relative;cursor:pointer;border-radius:8px}
+.flap{
+width:0;height:0;
+border-left:100px solid transparent;
+border-right:100px solid transparent;
+border-bottom:60px solid #ccc;
+position:absolute;
+top:-60px;
+transition:.5s
+}
+.open .flap{transform:rotateX(180deg)}
+
+.heart{position:fixed;bottom:-10px;animation:floatUp 6s linear infinite}
+@keyframes floatUp{to{transform:translateY(-100vh);opacity:0}}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="lagu.mp3" type="audio/mp3">
+</audio>
+
+<audio id="unlockSound">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_c1c6a7.mp3">
+</audio>
+
+<!-- LOGIN -->
+<div class="page" id="loginPage">
+<div class="card">
+<h1>PIN nya tanggal jadian kita 🤍</h1>
+<div id="pinDisplay" class="display">_ _ _ _ _ _</div>
+
+<div class="pin">
+<button onclick="press(1)">1</button><button onclick="press(2)">2</button><button onclick="press(3)">3</button>
+<button onclick="press(4)">4</button><button onclick="press(5)">5</button><button onclick="press(6)">6</button>
+<button onclick="press(7)">7</button><button onclick="press(8)">8</button><button onclick="press(9)">9</button>
+<button onclick="clearPin()">❌</button><button onclick="press(0)">0</button><button onclick="checkPin()">✔</button>
+</div>
+
+<p id="error" style="color:pink"></p>
+</div>
+</div>
+
+<!-- GAME 1 -->
+<div class="page hidden" id="game1">
+<div class="card">
+<h1>Game 1 💘</h1>
+<p>Klik hati sampai 10 kali</p>
+<button onclick="clickLove()">❤️</button>
+<p id="loveCount">0 / 10</p>
+</div>
+</div>
+
+<!-- GAME 2 -->
+<div class="page hidden" id="game2">
+<div class="card">
+<h1>Game 2 😏</h1>
+<p id="qText"></p>
+<div id="answers"></div>
+</div>
+</div>
+
+<!-- ENVELOPE -->
+<div class="page hidden" id="envelopePage">
+<div class="envelope" onclick="openEnvelope()" id="env">
+<div class="flap"></div>
+</div>
+<p>Klik suratnya ya 💌</p>
+</div>
+
+<!-- STORY -->
+<div class="page hidden" id="page1"><div class="card"><p>happy birthday sayang 🤍</p><button onclick="nextPage(2)">Next</button></div></div>
+<div class="page hidden" id="page2"><div class="card"><p>di hari spesial kamu ini, kamu itu berarti banget buat aku.</p><button onclick="nextPage(3)">Next</button></div></div>
+<div class="page hidden" id="page3"><div class="card"><p>kamu selalu punya cara buat bikin aku senyum.</p><button onclick="nextPage(4)">Next</button></div></div>
+<div class="page hidden" id="page4"><div class="card"><p>kadang kamu ngeselin, tapi itu yang bikin aku makin sayang.</p><button onclick="nextPage(5)">Next</button></div></div>
+<div class="page hidden" id="page5"><div class="card"><p>aku suka semua hal tentang kamu.</p><button onclick="nextPage(6)">Next</button></div></div>
+<div class="page hidden" id="page6"><div class="card"><p>terima kasih ya sudah hadir di hidup aku.</p><button onclick="nextPage(7)">Next</button></div></div>
+<div class="page hidden" id="page7"><div class="card"><p>aku bakal selalu dukung kamu.</p><button onclick="nextPage(8)">Next</button></div></div>
+<div class="page hidden" id="page8"><div class="card"><p>dan aku harap kita bisa terus bareng.</p><button onclick="nextPage(9)">Next</button></div></div>
+
+<!-- FINAL -->
+<div class="page hidden" id="page9">
+<div class="card">
+<h1>happyy 19th sayanggg ❤️</h1>
+<p>
+Semoga semua mimpi kamu tercapai, semua usaha kamu dimudahkan, dan semua hal baik selalu datang ke hidup kamu.<br><br>
+Aku harap di umur kamu yang sekarang, kamu bisa jadi versi terbaik dari diri kamu sendiri, lebih bahagia, lebih kuat, dan lebih dekat sama semua hal yang kamu impikan.<br><br>
+Terima kasih ya sudah bertahan sejauh ini dan sudah jadi bagian penting di hidup aku.<br><br>
+Aku akan selalu ada buat kamu, nemenin kamu, dan sayang sama kamu.<br><br>
+aku selalu sayang kamu 🤍
+</p>
+</div>
+</div>
+
+<script>
+let pin="";
+const correctPin="150925";
+
+function press(n){if(pin.length<6){pin+=n;updateDisplay();}}
+function clearPin(){pin="";updateDisplay();}
+
+function updateDisplay(){
+let display=pin.split('').join(' ') + ' _ _ _ _ _ _'.slice(pin.length*2);
+document.getElementById('pinDisplay').innerText=display.trim();
+}
+
+function checkPin(){
+if(pin===correctPin){
+document.getElementById('unlockSound').play();
+document.getElementById('bgm').play().catch(()=>{});
+document.getElementById('loginPage').style.display='none';
+document.getElementById('game1').classList.remove('hidden');
+}else{
+document.getElementById('error').innerText="ih salah 😤";
+clearPin();
+}}
+
+let love=0;
+function clickLove(){
+love++;
+document.getElementById('loveCount').innerText=love+" / 10";
+if(love>=10){
+document.getElementById('game1').style.display="none";
+startQuiz();
+}}
+
+let q=0;
+const quiz=[
+{q:"Siapa yang paling sayang?",a:["Aku","Kamu"],c:1,benar:"Nah ini baru bener 😆❤️",salah:"Ih pede banget 😤 aku lah!"},
+{q:"Siapa yang paling kangen duluan?",a:["Aku","Kamu"],c:1,benar:"Hehe kamu terus ya 😏",salah:"Salah 😝 aku duluan!"},
+{q:"Kamu sayang aku ga?",a:["Banget","Engga"],c:0,benar:"Nah gitu dong 🥺❤️",salah:"Jangan bercanda 😒"}
+];
+
+function startQuiz(){
+document.getElementById('game2').classList.remove('hidden');
+showQ();
+}
+
+function showQ(){
+let data=quiz[q];
+document.getElementById('qText').innerText=data.q;
+let html="";
+data.a.forEach((ans,i)=>{
+html+=`<button onclick="answer(${i})">${ans}</button>`;
+});
+document.getElementById('answers').innerHTML=html;
+}
+
+function answer(i){
+if(i===quiz[q].c){
+  alert(quiz[q].benar);
+  q++;
+  if(q<quiz.length){
+    showQ();
+  } else {
+    document.getElementById('game2').style.display="none";
+    document.getElementById('envelopePage').classList.remove('hidden');
+  }
+} else {
+  alert(quiz[q].salah);
+}
+}
+
+function openEnvelope(){
+document.getElementById('env').classList.add('open');
+setTimeout(()=>{
+document.getElementById('envelopePage').style.display='none';
+document.getElementById('page1').classList.remove('hidden');
+},800);
+}
+
+function nextPage(n){
+document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));
+document.getElementById('page'+n).classList.remove('hidden');
+}
+
+setInterval(()=>{
+const h=document.createElement('div');
+h.className='heart';
+h.innerHTML='❤';
+h.style.left=Math.random()*100+'vw';
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},500);
+</script>
+
+</body>
+</html>
